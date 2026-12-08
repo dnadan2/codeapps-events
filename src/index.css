@@ -1,0 +1,9 @@
+.logo-spin {
+  width: 2rem;
+  height: 2rem;
+  animation: logo-spin 1.5s linear infinite;
+}
+
+@keyframes logo-spin {
+  to { transform: rotate(360deg); }
+}
