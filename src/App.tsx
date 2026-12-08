@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { New_eventsService } from './generated/services/New_eventsService'
+import { eventsService } from './generated/services/EventsService'
 import type { New_events } from './generated/models/New_eventsModel'
 
 function App() {
@@ -8,7 +8,7 @@ function App() {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    New_eventsService.getAll()
+    eventsService.getAll()
       .then((result) => setEvents(result.data ?? []))
       .catch(() => setError('Could not load events.'))
       .finally(() => setLoading(false))

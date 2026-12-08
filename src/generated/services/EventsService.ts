@@ -12,22 +12,22 @@ import { dataSourcesInfo } from '../../../.power/schemas/appschemas/dataSourcesI
 import { getClient } from '@microsoft/power-apps/data';
 
 
-export class New_eventsService {
+export class eventsService {
   private static readonly dataSourceName = 'new_events';
 
   private static readonly client = getClient(dataSourcesInfo);
 
   public static async create(record: Omit<New_eventsBase, 'new_eventid'>): Promise<IOperationResult<New_events>> {
-    const result = await New_eventsService.client.createRecordAsync<Omit<New_eventsBase, 'new_eventid'>, New_events>(
-      New_eventsService.dataSourceName,
+    const result = await eventsService.client.createRecordAsync<Omit<New_eventsBase, 'new_eventid'>, New_events>(
+      eventsService.dataSourceName,
       record
     );
     return result;
   }
 
   public static async update(id: string, changedFields: Partial<Omit<New_eventsBase, 'new_eventid'>>, partitionId?: string): Promise<IOperationResult<New_events>> {
-    const result = await New_eventsService.client.updateRecordAsync<Partial<Omit<New_eventsBase, 'new_eventid'>>, New_events>(
-      New_eventsService.dataSourceName,
+    const result = await eventsService.client.updateRecordAsync<Partial<Omit<New_eventsBase, 'new_eventid'>>, New_events>(
+      eventsService.dataSourceName,
       id,
       changedFields,
       partitionId
@@ -36,8 +36,8 @@ export class New_eventsService {
   }
 
   public static async delete(id: string, partitionId?: string): Promise<IOperationResult<void>> {
-    const result = await New_eventsService.client.deleteRecordAsync(
-      New_eventsService.dataSourceName,
+    const result = await eventsService.client.deleteRecordAsync(
+      eventsService.dataSourceName,
       id,
       partitionId);
     return result;
@@ -46,8 +46,8 @@ export class New_eventsService {
   public static get<TResult = import('../models/New_eventsModel').New_events>(id: string, options?: IGetOptions): Promise<IOperationResult<TResult>>;
   public static get(id: string, options?: IGetOptions): Promise<IOperationResult<New_events>>;
   public static async get<TResult>(id: string, options?: IGetOptions): Promise<IOperationResult<TResult>> {
-    const result = await New_eventsService.client.retrieveRecordAsync<TResult>(
-      New_eventsService.dataSourceName,
+    const result = await eventsService.client.retrieveRecordAsync<TResult>(
+      eventsService.dataSourceName,
       id,
       options
     );
@@ -57,16 +57,16 @@ export class New_eventsService {
   public static getAll<TResult = import('../models/New_eventsModel').New_events>(options?: IGetAllOptions): Promise<IOperationResult<TResult[]>>;
   public static getAll(options?: IGetAllOptions): Promise<IOperationResult<New_events[]>>;
   public static async getAll<TResult>(options?: IGetAllOptions): Promise<IOperationResult<TResult[]>> {
-    const result = await New_eventsService.client.retrieveMultipleRecordsAsync<TResult>(
-      New_eventsService.dataSourceName,
+    const result = await eventsService.client.retrieveMultipleRecordsAsync<TResult>(
+      eventsService.dataSourceName,
       options
     );
     return result;
   }
 
   public static async getSavedQuery<TResult = import('../models/New_eventsModel').New_events>(savedQueryId: string, options?: IDataverseQueryOptions): Promise<IOperationResult<TResult[]>> {
-    const result = await New_eventsService.client.retrieveSavedQueryAsync<TResult>(
-      New_eventsService.dataSourceName,
+    const result = await eventsService.client.retrieveSavedQueryAsync<TResult>(
+      eventsService.dataSourceName,
       savedQueryId,
       options
     );
@@ -76,11 +76,11 @@ export class New_eventsService {
   public static getMetadata(
     options: GetEntityMetadataOptions<New_events> = {}
   ): Promise<IOperationResult<Partial<EntityMetadata>>> {
-    return New_eventsService.client.executeAsync({
+    return eventsService.client.executeAsync({
       dataverseRequest: {
         action: "getEntityMetadata",
         parameters: {
-          tableName: New_eventsService.dataSourceName,
+          tableName: eventsService.dataSourceName,
           options: options as GetEntityMetadataOptions,
         },
       },

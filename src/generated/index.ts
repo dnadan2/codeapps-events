@@ -9,5 +9,5 @@ export * as New_eventsModel from './models/New_eventsModel';
 export * as New_usersModel from './models/New_usersModel';
 
 // Services
-export * from './services/New_eventsService';
+export * from './services/EventsService';
 export * from './services/New_usersService';
