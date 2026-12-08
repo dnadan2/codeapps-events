@@ -1,0 +1,31 @@
+{
+  "version": "1.0",
+  "appId": null,
+  "appDisplayName": "events",
+  "region": "prod",
+  "appType": "CodeApp",
+  "environmentId": "f8346c48-9c2b-e9e5-9605-1efc4280b2a1",
+  "description": " ",
+  "buildPath": "./dist",
+  "buildEntryPoint": "index.html",
+  "localAppUrl": "http://localhost:3000",
+  "logoPath": "Default",
+  "connectionReferences": {},
+  "databaseReferences": {
+    "default.cds": {
+      "dataSources": {
+        "events": {
+          "entitySetName": "new_events",
+          "logicalName": "new_event",
+          "isHidden": false
+        },
+        "users": {
+          "entitySetName": "new_users",
+          "logicalName": "new_user",
+          "isHidden": false
+        }
+      },
+      "environmentVariableName": ""
+    }
+  }
+}
