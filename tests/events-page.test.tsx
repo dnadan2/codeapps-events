@@ -14,7 +14,7 @@ describe('events page', () => {
     jest.restoreAllMocks()
   })
 
-  it('loads all events and renders their information in table rows', async () => {
+  it('displays events', async () => {
     const getAll = jest.spyOn(eventsService, 'getAll')
     const data: IOperationResult<Partial<New_events>[]> = {
       data: [
@@ -34,14 +34,15 @@ describe('events page', () => {
 
     render(<App />)
 
-    const name1Row = await screen.findByRole('row', { name: /name-1/ })
-    const name2Row = await screen.findByRole('row', { name: /name-2/ })
-    expect(within(name1Row).getAllByRole('cell').map((cell) => cell.textContent)).toEqual([
-      'name-1', '2026-07-12', 'location-1', '12',
-    ])
-    expect(within(name2Row).getAllByRole('cell').map((cell) => cell.textContent)).toEqual([
-      'name-2', '2026-08-03', 'location-2', '0',
-    ])
+    const firstEvent = (await screen.findByRole('heading', { name: 'name-1' })).closest('article')!
+    const secondEvent = screen.getByRole('heading', { name: 'name-2' }).closest('article')!
+
+    expect(within(firstEvent).getByRole('heading', { name: 'name-1' })).toBeTruthy()
+    expect(within(firstEvent).getByText(/12 Jul/)).toBeTruthy()
+    expect(within(firstEvent).getByText('location-1')).toBeTruthy()
+    expect(within(secondEvent).getByRole('heading', { name: 'name-2' })).toBeTruthy()
+    expect(within(secondEvent).getByText(/3 Aug/)).toBeTruthy()
+    expect(within(secondEvent).getByText('location-2')).toBeTruthy()
   })
 
   it('shows an error when loading events fails', async () => {
@@ -51,7 +52,7 @@ describe('events page', () => {
     render(<App />)
 
     expect(await screen.findByText('Could not load events.')).toBeTruthy()
-    expect(screen.queryByRole('table')).toBeNull()
+    expect(screen.queryByRole('article')).toBeNull()
     expect(screen.queryByAltText('Loading events')).toBeNull()
   })
 

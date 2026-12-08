@@ -15,11 +15,11 @@ export type New_eventsstatuscode = keyof typeof New_eventsstatuscode;
 
 export interface New_eventsBase {
   importsequencenumber?: number;
-  new_date?: string;
+  new_date: string;
   new_eventid: string;
   new_eventname: string;
-  new_location?: string;
-  new_price?: number;
+  new_location: string;
+  new_price: number;
   "new_UsersSignedUp@odata.bind"?: string;
   overriddencreatedon?: string;
   statecode: New_eventsstatecode;

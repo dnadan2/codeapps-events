@@ -7,3 +7,98 @@
 @keyframes logo-spin {
   to { transform: rotate(360deg); }
 }
+
+body {
+  margin: 0;
+  background: #f4f4f4;
+  color: #252525;
+  font-family: Arial, sans-serif;
+}
+
+.events-page {
+  min-height: 100vh;
+}
+
+.tabs {
+  display: flex;
+  height: 48px;
+  padding: 0 8px;
+  border-bottom: 1px solid #dedede;
+  background: #fff;
+}
+
+.tab {
+  display: grid;
+  min-width: 58px;
+  place-items: center;
+  border-bottom: 2px solid #3196a1;
+  color: #278b97;
+  font-size: 14px;
+}
+
+.events-list {
+  display: grid;
+  gap: 12px;
+  width: min(100% - 24px, 640px);
+  margin: 16px auto;
+}
+
+.event-card {
+  display: flex;
+  min-height: 82px;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 14px;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 2px 5px #0000001c;
+}
+
+.event-calendar-date {
+  display: flex;
+  width: 34px;
+  flex: 0 0 34px;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.event-calendar-date span {
+  color: #888;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.event-calendar-date strong {
+  color: #222;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.event-details {
+  min-width: 0;
+}
+
+.event-details h2,
+.event-details p {
+  overflow: hidden;
+  margin: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.event-details h2 {
+  margin-bottom: 3px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.event-details p {
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.event-details .event-location {
+  color: #888;
+}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { eventsService } from './generated/services/EventsService'
 import type { New_events } from './generated/models/New_eventsModel'
+import { formatEventDate } from './utils/formatEventDate'
 
 function App() {
   const [events, setEvents] = useState<New_events[]>([])
@@ -15,28 +16,33 @@ function App() {
   }, [])
 
   return (
-    <main>
-      <h1>Events</h1>
-      {loading && <img src="/vite.svg" className="logo-spin" alt="Loading events" />}
-      {error && <p>{error}</p>}
-      {!loading && !error && (
-        <table>
-          <thead>
-            <tr><th>Event</th><th>Date</th><th>Location</th><th>Price</th></tr>
-          </thead>
-          <tbody>
-            {events.map((event) => (
-              <tr key={event.new_eventid}>
-                <td>{event.new_eventname}</td>
-                <td>{event.new_date ?? ''}</td>
-                <td>{event.new_location ?? ''}</td>
-                <td>{event.new_price ?? ''}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-    </main>
+    <div className="events-page">
+      <nav className="tabs" aria-label="Pages">
+        <span className="tab tab-active" aria-current="page">Events</span>
+      </nav>
+
+      <main className="events-list">
+        {loading && <img src="/vite.svg" className="logo-spin" alt="Loading events" />}
+        {error && <p role="alert">{error}</p>}
+        {!loading && !error && events.map((event) => {
+          const date = new Date(event.new_date)
+
+          return (
+            <article className="event-card" key={event.new_eventid}>
+              <div className="event-calendar-date" aria-hidden="true">
+                <span>{new Intl.DateTimeFormat('en-GB', { month: 'short' }).format(date)}</span>
+                <strong>{date.getDate()}</strong>
+              </div>
+              <div className="event-details">
+                <h2>{event.new_eventname}</h2>
+                <p>{formatEventDate(event.new_date)}</p>
+                <p className="event-location">{event.new_location}</p>
+              </div>
+            </article>
+          )
+        })}
+      </main>
+    </div>
   )
 }
 

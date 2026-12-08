@@ -174,7 +174,8 @@
           "title": "Date",
           "x-ms-dataverse-attribute": "new_date",
           "x-ms-dataverse-type": "DateTimeType",
-          "x-ms-schema-name": "new_Date"
+          "x-ms-schema-name": "new_Date",
+          "required": true
         },
         "new_eventid": {
           "type": "string",
@@ -202,6 +203,7 @@
           "x-ms-dataverse-attribute": "new_location",
           "x-ms-dataverse-type": "StringType",
           "x-ms-schema-name": "new_Location",
+          "required": true,
           "maxLength": 100
         },
         "new_price": {
@@ -209,7 +211,8 @@
           "title": "Price",
           "x-ms-dataverse-attribute": "new_price",
           "x-ms-dataverse-type": "MoneyType",
-          "x-ms-schema-name": "new_Price"
+          "x-ms-schema-name": "new_Price",
+          "required": true
         },
         "new_price_base": {
           "type": "string",
@@ -442,8 +445,11 @@
         "createdonbehalfbyyominame",
         "modifiedbyyominame",
         "modifiedonbehalfbyyominame",
+        "new_date",
         "new_eventid",
         "new_eventname",
+        "new_location",
+        "new_price",
         "ownerid",
         "owneridname",
         "owneridtype",
